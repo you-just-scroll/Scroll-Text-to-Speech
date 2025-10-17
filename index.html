@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Text-to-Speech App</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    textarea {
+      width: 80%;
+      height: 120px;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      resize: none;
+      font-size: 1rem;
+    }
+
+    select, button {
+      margin-top: 15px;
+      padding: 10px 15px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    select {
+      background: white;
+      color: black;
+    }
+
+    button {
+      background: #00c6ff;
+      color: white;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #0072ff;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 10px;
+      font-size: 0.8rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <h1>🗣️ Scroll's Text-to-Speech App</h1>
+
+  <textarea id="text" placeholder="Type something to speak..."></textarea>
+  <select id="voices"></select>
+  <button onclick="speakText()">Speak</button>
+
+  <footer>⚖️ Use responsibly. Do not use for copyrighted or harmful content.</footer>
+
+  <script>
+    const textArea = document.getElementById("text");
+    const voiceSelect = document.getElementById("voices");
+
+    // Load available voices
+    function loadVoices() {
+      const voices = window.speechSynthesis.getVoices();
+      voiceSelect.innerHTML = "";
+      voices.forEach((voice) => {
+        const option = document.createElement("option");
+        option.value = voice.name;
+        option.textContent = `${voice.name} (${voice.lang})`;
+        voiceSelect.appendChild(option);
+      });
+    }
+
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+
+    // Speak the text
+    function speakText() {
+      const text = textArea.value.trim();
+      if (!text) {
+        alert("Please enter some text first!");
+        return;
+      }
+
+      const speech = new SpeechSynthesisUtterance(text);
+      const selectedVoice = voiceSelect.value;
+      speech.voice = window.speechSynthesis.getVoices().find(v => v.name === selectedVoice);
+      speech.rate = 1; // Normal speed
+      speech.pitch = 1; // Normal pitch
+
+      window.speechSynthesis.speak(speech);
+    }
+  </script>
+</body>
+</html>
